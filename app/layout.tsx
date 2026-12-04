@@ -10,6 +10,14 @@ const franklin = Libre_Franklin({
   variable: '--font-franklin',
 })
 
+/** Shown when a link is shared on WhatsApp, LinkedIn and so on. Project pages set their own. */
+const shareImage = {
+  url: '/gravidalabs-share.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'GravidaLabs: software that makes your business easier to run',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -27,11 +35,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name}: software, websites and training`,
     description: siteConfig.description,
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name}: software, websites and training`,
     description: siteConfig.description,
+    images: [shareImage],
   },
   robots: { index: true, follow: true },
 }

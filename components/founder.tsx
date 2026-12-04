@@ -2,14 +2,17 @@ import Image from 'next/image'
 
 import { siteConfig } from '@/lib/site-config'
 
-/** Save a portrait in public/ (about 800×800) and set its path here, e.g. '/nathaniel-conduah.jpg'. */
-const photo: string | null = null
-
 export function Founder() {
   return (
     <section id="founder" className="scroll-mt-28 px-5 sm:px-8" aria-labelledby="founder-name">
-      <div className={`mx-auto grid max-w-6xl gap-12 ${photo ? 'lg:grid-cols-[300px_minmax(0,1fr)_240px]' : 'lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20'}`}>
-        {photo ? <Image src={photo} alt="Nathaniel Conduah" width={800} height={800} className="w-full object-cover" /> : null}
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+        <Image
+          src="/nathaniel-conduah.webp"
+          alt="Nathaniel Conduah"
+          width={720}
+          height={900}
+          className="w-full max-w-[360px] lg:row-span-2"
+        />
         <div className="max-w-3xl">
           <h2 id="founder-name" className="text-3xl font-bold sm:text-4xl">
             Nathaniel Conduah
@@ -32,7 +35,7 @@ export function Founder() {
             <p>When you contact GravidaLabs, you are talking to me. I will be the one asking about your business, and the one building the answer.</p>
           </div>
         </div>
-        <dl className="space-y-6 self-start border-l-4 border-primary pl-6">
+        <dl className="grid gap-x-10 gap-y-6 self-start border-l-4 border-primary pl-6 sm:grid-cols-2">
           <div>
             <dt className="font-bold">Experience</dt>
             <dd className="mt-1 text-muted-foreground">More than seven years</dd>
