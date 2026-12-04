@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { BusinessSchema } from '@/components/business-schema'
 import { ContactBand } from '@/components/contact-band'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   title: `${siteConfig.name}: software and websites for businesses in Ghana and beyond`,
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
+  alternates: { canonical: '/' },
 }
 
 const process = [
@@ -28,6 +30,7 @@ export default function Home() {
 
   return (
     <>
+      <BusinessSchema />
       <Header />
       <main id="main-content">
         <HomeHero />

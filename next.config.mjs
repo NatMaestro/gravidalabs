@@ -5,7 +5,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/sap', destination: '/services', permanent: false },
+      { source: '/sap', destination: '/services', permanent: true },
       { source: '/products', destination: '/work', permanent: true },
     ]
   },
