@@ -53,8 +53,8 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/products" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    Products
+                  <Link href="/work" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    Work
                   </Link>
                 </li>
                 <li>

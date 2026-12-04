@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { siteConfig } from '@/lib/site-config'
+import { workProjects } from '@/lib/work-data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url
@@ -9,7 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/services',
-    '/products',
+    '/work',
+    ...workProjects.map((project) => `/work/${project.slug}`),
     '/training',
     '/contact',
   ]

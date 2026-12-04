@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 
@@ -79,39 +80,19 @@ export function HomeHero() {
           </motion.div>
         </div>
 
-        {/* Floating mock cluster */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:justify-self-end">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.15 }}
-            className="animate-float relative z-10 overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--glass)] p-6 shadow-2xl backdrop-blur-xl dark:bg-card/65"
-          >
-            <div className="flex items-center gap-3 border-b border-border/70 pb-4">
-              <div className="flex gap-1.5">
-                <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-                <span className="size-2.5 rounded-full bg-muted-foreground/25" />
-                <span className="size-2.5 rounded-full bg-muted-foreground/35" />
-              </div>
-              <span className="font-mono text-[11px] text-muted-foreground">release-checklist.yml</span>
-            </div>
-            <pre className="mt-5 overflow-x-auto rounded-2xl bg-muted/35 p-4 font-mono text-[11px] leading-relaxed text-foreground/90 dark:bg-background/35">
-              <code>
-                {`✓ tests passing\n✓ data backed up\n✓ works on slow networks\n✓ rollback ready`}
-              </code>
-            </pre>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-border/60 bg-background/45 p-3 dark:bg-muted/25">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Before launch</div>
-                <div className="mt-2 font-display text-2xl font-bold text-secondary">Tested</div>
-              </div>
-              <div className="rounded-xl border border-border/60 bg-background/45 p-3 dark:bg-muted/25">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">After launch</div>
-                <div className="mt-2 font-display text-2xl font-bold text-primary">Supported</div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        <Link href="/work/flocktend" className="group block">
+          <Image
+            src="/work/flocktend-home.webp"
+            alt="Flocktend, a church management system we built, showing members and giving for an example church"
+            width={1440}
+            height={900}
+            priority
+            className="w-full rounded-2xl border border-border/70 shadow-2xl"
+          />
+          <span className="mt-4 block text-sm text-muted-foreground group-hover:text-foreground">
+            Flocktend, a church management system we built. See how it works
+          </span>
+        </Link>
       </div>
     </section>
   )

@@ -6,9 +6,10 @@ import { FadeInView } from '@/components/fade-in-view'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
 import { HomeHero } from '@/components/home/home-hero'
-import { ProductPreviewCarousel } from '@/components/home/product-preview-carousel'
+import { WorkCard } from '@/components/work-card'
 import { services } from '@/lib/services-data'
 import { siteConfig, whatsappUrl } from '@/lib/site-config'
+import { workProjects } from '@/lib/work-data'
 
 export const metadata: Metadata = {
   title: `${siteConfig.name}: software and websites for businesses in Ghana and beyond`,
@@ -29,6 +30,24 @@ export default function Home() {
       <Header />
       <main id="main-content">
         <HomeHero />
+
+        <section className="border-t border-border/60 bg-muted/20 px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="work-heading">
+          <div className="mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="work-heading" className="font-display text-3xl font-bold md:text-4xl">
+                Recent work
+              </h2>
+              <Link href="/work" className="text-sm font-semibold text-primary hover:underline">
+                See all work
+              </Link>
+            </div>
+            <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-x-8">
+              {workProjects.map((project) => (
+                <WorkCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="border-t border-border/60 px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="services-heading">
           <div className="mx-auto max-w-6xl">
@@ -51,24 +70,6 @@ export default function Home() {
                   </Link>
                 </FadeInView>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="products"
-          className="border-t border-border/60 bg-muted/20 px-4 py-20 sm:px-6 lg:px-8"
-          aria-labelledby="products-heading"
-        >
-          <div className="mx-auto max-w-6xl">
-            <h2 id="products-heading" className="font-display text-3xl font-bold md:text-4xl">
-              Our products
-            </h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground md:text-lg">
-              From salon bookings to church administration, these show the kinds of problems we like to solve.
-            </p>
-            <div className="mt-12">
-              <ProductPreviewCarousel />
             </div>
           </div>
         </section>
