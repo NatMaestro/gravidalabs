@@ -15,7 +15,7 @@ export const siteConfig = {
   whatsapp: '233202607006',
   location: 'Accra, Ghana · Remote worldwide',
   social: {
-    linkedin: 'https://www.linkedin.com/in/gravidalabs-gh-51b433454/',
+    linkedin: 'https://www.linkedin.com/company/gravidalabs/',
   },
   keywords: [
     'software company in Ghana',
