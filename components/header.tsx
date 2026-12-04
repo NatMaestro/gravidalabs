@@ -2,101 +2,67 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
 
 import { BrandWordmark } from '@/components/brand-wordmark'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { siteConfig } from '@/lib/site-config'
-import { cn } from '@/lib/utils'
 
 const navItems = [
-  { href: '/about', label: 'About' },
-  { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
+  { href: '/services', label: 'Services' },
   { href: '/training', label: 'Training' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', label: 'About' },
 ] as const
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/55 backdrop-blur-xl supports-[backdrop-filter]:backdrop-blur-2xl dark:bg-background/40">
-      <nav
-        aria-label="Main navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8 lg:py-4"
-      >
-        <Link
-          href="/"
-          className="group flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          <BrandWordmark priority />
-          <span className="flex flex-col gap-0.5">
-            <span className="sr-only">{siteConfig.name}</span>
-          </span>
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 xl:px-0">
+        <Link href="/">
+          <BrandWordmark />
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex lg:gap-1">
+        <div className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
-            >
+            <Link key={item.href} href={item.href} className="font-medium hover:text-primary">
               {item.label}
             </Link>
           ))}
+          <ThemeToggle />
+          <Link href="/contact" className="-ml-4 rounded-md bg-foreground px-5 py-2.5 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground">
+            Contact
+          </Link>
         </div>
 
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <Link
-            href="/contact?topic=business"
-            className="hidden rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-sm transition-opacity hover:opacity-90 md:inline-flex"
-          >
-            Start a project
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((o) => !o)}
-            className="rounded-lg p-2 text-foreground lg:hidden"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
+        <div className="flex items-center gap-1 md:hidden">
+        <ThemeToggle />
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          className="-mr-2 px-2 py-2 font-semibold"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
         </div>
       </nav>
 
-      <div
-        id="mobile-menu"
-        className={cn(
-          'overflow-hidden border-t border-border/60 bg-card/95 backdrop-blur-xl transition-[max-height] duration-300 lg:hidden',
-          mobileMenuOpen ? 'max-h-[70vh]' : 'max-h-0 border-t-0',
-        )}
-      >
-        <div className="space-y-1 px-4 py-4">
-          {navItems.map((item) => (
+      {open ? (
+        <div id="mobile-menu" className="border-t border-border px-5 pb-6 md:hidden">
+          {[...navItems, { href: '/contact', label: 'Contact' }].map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="block rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
+              className="block border-b border-border py-4 text-xl font-semibold"
+              onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/contact?topic=business"
-            className="mt-2 block rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Start a project
-          </Link>
         </div>
-      </div>
+      ) : null}
     </header>
   )
 }

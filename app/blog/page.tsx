@@ -20,8 +20,8 @@ function PostCard({
   return (
     <Link href={`/blog/${post.id}`} className="group block h-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
       <article
-        className={`flex h-full flex-col rounded-[2rem] border border-border/70 bg-card/65 p-6 shadow-md backdrop-blur-md transition-colors md:p-7 ${
-          featured ? 'border-primary/40 md:shadow-primary/15' : 'hover:border-accent/35'
+        className={`flex h-full flex-col rounded-md border border-border/70 bg-card/65 p-6 transition-colors md:p-7 ${
+          featured ? 'border-primary/40' : 'hover:border-accent/35'
         }`}
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -32,7 +32,7 @@ function PostCard({
             </Badge>
           ))}
         </div>
-        <h3 className="font-display mt-4 flex-grow text-xl font-bold tracking-tight group-hover:text-primary md:text-[1.35rem]">{post.title}</h3>
+        <h3 className="mt-4 flex-grow text-xl font-bold tracking-tight group-hover:text-primary md:text-[1.35rem]">{post.title}</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">{post.excerpt}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border/60 pt-5 text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5 font-medium">
@@ -77,8 +77,8 @@ export default function BlogPage() {
       <main>
         <header className="border-b border-border/60 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="mx-auto max-w-4xl">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">Insights</p>
-            <h1 className="font-display mt-6 text-balance text-5xl font-extrabold tracking-tight sm:text-6xl">
+            <p className="text-[11px] font-semibold text-muted-foreground">Insights</p>
+            <h1 className="mt-6 text-balance text-5xl font-bold tracking-tight sm:text-6xl">
               Articles
             </h1>
             <p className="mt-6 text-lg text-muted-foreground md:text-xl">
@@ -90,7 +90,7 @@ export default function BlogPage() {
         {showFeaturedStripe ? (
           <section className="border-b border-border/60 px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="featured">
             <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <h2 id="featured" className="inline-flex items-center gap-3 font-display text-2xl font-bold">
+              <h2 id="featured" className="inline-flex items-center gap-3 text-2xl font-bold">
                 <Sparkles className="size-7 text-primary" aria-hidden /> Featured essays
               </h2>
             </div>
@@ -115,14 +115,14 @@ export default function BlogPage() {
                 placeholder="Search articles"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-14 rounded-[1rem] border-border/70 bg-muted/35 pl-12 text-base backdrop-blur-sm dark:bg-muted/15"
+                className="h-14 rounded-md border-border/70 bg-muted/35 pl-12 text-base dark:bg-muted/15"
               />
             </div>
             <nav className="flex flex-wrap gap-2" aria-label="Filter by category">
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                   !selectedCategory ? 'bg-primary text-primary-foreground' : 'border border-border hover:border-primary/40'
                 }`}
               >
@@ -133,7 +133,7 @@ export default function BlogPage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                     selectedCategory === category ? 'bg-primary text-primary-foreground' : 'border border-border text-muted-foreground hover:text-foreground'
                   }`}
                 >

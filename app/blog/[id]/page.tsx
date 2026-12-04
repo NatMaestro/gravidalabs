@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: Props) {
                   </Badge>
                 ))}
               </div>
-              <h1 className="font-display mt-6 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl" itemProp="headline">
+              <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl" itemProp="headline">
                 {post.title}
               </h1>
               <p className="mt-4 text-lg text-muted-foreground" itemProp="description">
@@ -97,13 +97,13 @@ export default async function BlogPostPage({ params }: Props) {
 
             <div className="mt-10 max-w-none space-y-6 text-base leading-relaxed text-foreground/90">
               <p itemProp="articleBody">{post.content}</p>
-              <h2 className="font-display mt-12 text-2xl font-bold text-foreground">What we want readers to interrogate</h2>
+              <h2 className="mt-12 text-2xl font-bold text-foreground">What we want readers to interrogate</h2>
               <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-foreground">
                 <li>Where does your architecture paper over social/political debt—not only technical debt?</li>
                 <li>Which metrics would cause you to pause a roadmap your board already approved?</li>
                 <li>How do junior engineers verify your production claims without needing institutional myth access?</li>
               </ul>
-              <h2 className="font-display mt-12 text-2xl font-bold text-foreground">Closing note</h2>
+              <h2 className="mt-12 text-2xl font-bold text-foreground">Closing note</h2>
               <p className="text-muted-foreground">
                 {siteConfig.name} publishes so practitioners have referenceable language when negotiating scope, risk, and education budgets.
                 Cite us, fork our reasoning, disagree loudly—clarity compounds.
@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
         {relatedPosts.length > 0 ? (
           <section className="border-t border-border/60 bg-muted/25 px-4 py-20 dark:bg-muted/10 sm:px-6 lg:px-8" aria-labelledby="related">
             <div className="mx-auto max-w-5xl">
-              <h2 id="related" className="font-display text-2xl font-bold md:text-3xl">
+              <h2 id="related" className="text-2xl font-bold md:text-3xl">
                 Related in {post.category}
               </h2>
               <ul className="mt-10 grid gap-6 md:grid-cols-3">
@@ -123,9 +123,9 @@ export default async function BlogPostPage({ params }: Props) {
                   <li key={relatedPost.id}>
                     <Link
                       href={`/blog/${relatedPost.id}`}
-                      className="group block h-full rounded-2xl border border-border/70 bg-card/80 p-6 transition-colors hover:border-primary/40"
+                      className="group block h-full rounded-md border border-border/70 bg-card/80 p-6 transition-colors hover:border-primary/40"
                     >
-                      <h3 className="font-display text-lg font-semibold group-hover:text-primary">{relatedPost.title}</h3>
+                      <h3 className="text-lg font-semibold group-hover:text-primary">{relatedPost.title}</h3>
                       <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{relatedPost.excerpt}</p>
                       <p className="mt-4 text-xs text-muted-foreground">
                         {new Date(relatedPost.date).toLocaleDateString()} · {relatedPost.readTime} min

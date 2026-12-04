@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import { FadeInView } from '@/components/fade-in-view'
+import { ContactBand } from '@/components/contact-band'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
+import { PageTitle } from '@/components/page-title'
 import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
@@ -42,58 +42,42 @@ export default function TrainingPage() {
     <>
       <Header />
       <main>
-        <header className="border-b border-border/60 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-6xl">
-            <h1 className="font-display max-w-4xl text-balance text-5xl font-extrabold tracking-tight sm:text-6xl">
-              Training people can put to use
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              We design courses, learning materials and training programs for schools, companies and organizations, backed by experience in
-              instructional design and educational content creation.
-            </p>
-            <Link
-              href="/contact?topic=training"
-              className="mt-10 inline-flex rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-primary-foreground hover:opacity-95"
-            >
-              Ask about training
-            </Link>
-          </div>
-        </header>
+        <PageTitle title="Training people can put to use">
+          We design courses, learning materials and training programs for schools, companies and organizations, backed by experience in
+          instructional design and educational content creation.
+        </PageTitle>
 
-        <section className="px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="offers">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="offers" className="font-display text-3xl font-bold md:text-4xl">
-              What we can do for you
-            </h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {offers.map((offer) => (
-                <FadeInView key={offer.title}>
-                  <article className="h-full rounded-3xl border border-border/70 bg-card/70 p-8">
-                    <h3 className="font-display text-xl font-semibold">{offer.title}</h3>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{offer.copy}</p>
-                  </article>
-                </FadeInView>
-              ))}
-            </div>
-          </div>
+        <section className="px-5 pb-20 sm:px-8" aria-label="What we can do for you">
+          <dl className="mx-auto max-w-6xl border-b border-border">
+            {offers.map((offer) => (
+              <div key={offer.title} className="grid gap-2 border-t border-border py-8 first:border-t-0 first:pt-0 md:grid-cols-2 md:gap-10">
+                <dt className="text-2xl font-bold">{offer.title}</dt>
+                <dd className="text-lg leading-relaxed text-muted-foreground">{offer.copy}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section className="border-t border-border/60 bg-muted/25 px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="steps">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="steps" className="font-display text-3xl font-bold md:text-4xl">
+        <section className="px-5 pb-24 sm:px-8" aria-labelledby="steps">
+          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-10">
+            <h2 id="steps" className="text-3xl font-bold sm:text-4xl">
               How it works
             </h2>
-            <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, index) => (
-                <li key={step.title}>
-                  <span className="font-display text-2xl font-bold text-primary">{index + 1}</span>
-                  <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{step.copy}</p>
+            <ol className="list-decimal space-y-5 pl-6 text-lg leading-relaxed">
+              {steps.map((step) => (
+                <li key={step.title} className="pl-2">
+                  <strong className="font-semibold">{step.title}.</strong> <span className="text-muted-foreground">{step.copy}</span>
                 </li>
               ))}
             </ol>
           </div>
         </section>
+
+        <ContactBand
+          title="Planning a course or training?"
+          text="Call or message Nathaniel. Say who needs to learn, and what they should be able to do afterwards."
+          topic="training"
+        />
       </main>
       <Footer />
     </>

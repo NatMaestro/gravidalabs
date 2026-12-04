@@ -12,6 +12,8 @@ export interface WorkProject {
   summary: string
   /** Public link. Leave out when there is nothing public to visit. */
   url?: string
+  /** Solid colour behind the project's screenshots, taken from its own branding. */
+  colour: string
   cover: WorkImage
   /** 1200×630 JPG used when the page is shared on WhatsApp, LinkedIn and so on. */
   shareImage: string
@@ -29,6 +31,7 @@ export interface WorkProject {
 export const workProjects: WorkProject[] = [
   {
     slug: 'flocktend',
+    colour: '#f6b81f',
     name: 'Flocktend',
     kind: 'Church management system',
     status: 'In use at a pilot church in Ghana',
@@ -55,6 +58,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'hospitalityos',
+    colour: '#2358d8',
     name: 'HospitalityOS',
     kind: 'Till and back office for bars and restaurants',
     status: 'Working system, shown here with sample data',
@@ -91,6 +95,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'tronchegh',
+    colour: '#f2b5c4',
     name: 'TroncheGH',
     kind: 'Beauty booking website',
     status: 'Online',
@@ -117,6 +122,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: 'autrifix',
+    colour: '#17a862',
     name: 'AutriFix',
     kind: 'Roadside assistance app',
     status: 'In development, accepting early sign-ups',

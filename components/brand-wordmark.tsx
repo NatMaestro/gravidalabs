@@ -1,38 +1,11 @@
-import Image from 'next/image'
-
+import { LogoMark } from '@/components/logo-mark'
 import { siteConfig } from '@/lib/site-config'
-import { cn } from '@/lib/utils'
 
-/** Transparent raster: logomark stacked above wordmark (~3:2). */
-const LOGO = { src: '/brand/logo-transparent.png' as const, w: 612, h: 408 }
-
-type BrandWordmarkProps = {
-  className?: string
-  size?: 'header' | 'footer'
-  priority?: boolean
-}
-
-export function BrandWordmark({ className, size = 'header', priority }: BrandWordmarkProps) {
-  const visualH =
-    size === 'footer'
-      ? 'h-[4.35rem] min-[480px]:h-[5rem] md:h-[5.5rem]'
-      : 'h-[4.1rem] min-[480px]:h-[4.75rem] md:h-[5.25rem]'
-
+export function BrandWordmark() {
   return (
-    <span className={cn('inline-flex items-center justify-center leading-none', className)}>
-      <Image
-        src={LOGO.src}
-        alt={siteConfig.name}
-        width={LOGO.w}
-        height={LOGO.h}
-        className={cn(visualH, 'w-auto max-w-[min(380px,85vw)] sm:max-w-[min(460px,55vw)] md:max-w-none')}
-        priority={priority}
-        sizes={
-          size === 'footer'
-            ? '(max-width: 768px) 380px, 480px'
-            : '(max-width: 768px) 340px, 460px'
-        }
-      />
+    <span className="inline-flex items-center gap-3">
+      <LogoMark className="h-9 w-auto" />
+      <span className="text-xl font-bold tracking-tight">{siteConfig.name}</span>
     </span>
   )
 }
