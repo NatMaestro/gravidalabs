@@ -45,7 +45,7 @@ export function ProductPreviewCarousel() {
                     href="/products"
                     className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
                   >
-                    View ecosystem →
+                    See all products →
                   </Link>
                 </div>
 

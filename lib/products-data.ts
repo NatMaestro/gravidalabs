@@ -86,9 +86,3 @@ export const ecosystemProducts: EcosystemProduct[] = [
     status: 'In development',
   },
 ]
-
-export const futureProductPlaceholder = {
-  title: 'Next product lane',
-  description:
-    'We incubate product ideas with the same rigor we apply to client systems: clear architecture, measurable risk, and honest roadmaps. Partner with us to co-build.',
-}

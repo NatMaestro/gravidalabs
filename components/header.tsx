@@ -14,8 +14,6 @@ const navItems = [
   { href: '/services', label: 'Services' },
   { href: '/products', label: 'Products' },
   { href: '/training', label: 'Training' },
-  { href: '/sap', label: 'SAP' },
-  { href: '/blog', label: 'Insights' },
   { href: '/contact', label: 'Contact' },
 ] as const
 
@@ -35,9 +33,6 @@ export function Header() {
           <BrandWordmark priority />
           <span className="flex flex-col gap-0.5">
             <span className="sr-only">{siteConfig.name}</span>
-            <span className="hidden font-mono text-[10px] uppercase leading-tight tracking-[0.22em] text-muted-foreground sm:block">
-              Lab · Products · Academy
-            </span>
           </span>
         </Link>
 
@@ -56,7 +51,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <Link
-            href="/contact"
+            href="/contact?topic=business"
             className="hidden rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-sm transition-opacity hover:opacity-90 md:inline-flex"
           >
             Start a project
@@ -94,7 +89,7 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/contact?topic=business"
             className="mt-2 block rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
             onClick={() => setMobileMenuOpen(false)}
           >

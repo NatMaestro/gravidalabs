@@ -5,8 +5,8 @@ import { ContactView } from '@/components/contact/contact-view'
 import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Contact partnerships, projects & academy',
-  description: `Reach ${siteConfig.name} for business inquiries, SAP diagnostics, alliances, academy licensing, newsletter—${siteConfig.email}.`,
+  title: 'Contact us about your project',
+  description: `Tell ${siteConfig.name} what you need built. Send a message or email ${siteConfig.email}.`,
 }
 
 export default function ContactPage() {

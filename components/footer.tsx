@@ -1,24 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { Github, Linkedin, Mail, MapPin, Twitter } from 'lucide-react'
+import { Linkedin, Mail, MapPin, MessageCircle, Twitter } from 'lucide-react'
 
 import { BrandWordmark } from '@/components/brand-wordmark'
-import { siteConfig } from '@/lib/site-config'
-
-const ecosystems = [
-  { href: '/products', label: 'Product portfolio' },
-  { href: '/training', label: 'Engineering academy' },
-  { href: '/sap', label: 'SAP practice' },
-  { href: '/blog', label: 'Insights & research' },
-]
-
-const services = [
-  { href: '/services', label: 'Custom software & platforms' },
-  { href: '/services#enterprise', label: 'Enterprise integrations' },
-  { href: '/services#cloud', label: 'Cloud & APIs' },
-  { href: '/services#ai', label: 'AI-enabled systems' },
-]
+import { services } from '@/lib/services-data'
+import { siteConfig, whatsappUrl } from '@/lib/site-config'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -39,26 +26,14 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Ecosystem</h3>
-              <ul className="mt-4 space-y-3">
-                {ecosystems.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Engineering</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Services</h3>
               <ul className="mt-4 space-y-3">
                 {services.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                      {item.label}
+                  <li key={item.slug}>
+                    <Link href={`/services#${item.slug}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                      {item.title}
                     </Link>
                   </li>
                 ))}
@@ -69,24 +44,31 @@ export function Footer() {
               <ul className="mt-4 space-y-3">
                 <li>
                   <Link href="/about" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    Our story
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about#team" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    Leadership & team
+                    About
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    Contact & partnerships
+                    Contact
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/products" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                    Products
                   </Link>
                 </li>
                 <li>
                   <a href={`mailto:${siteConfig.email}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    {siteConfig.email}
+                    Email us
                   </a>
                 </li>
+                {siteConfig.phones.map((phone) => (
+                  <li key={phone.tel}>
+                    <a href={`tel:${phone.tel}`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                      {phone.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1 lg:col-span-1">
@@ -117,15 +99,17 @@ export function Footer() {
                 >
                   <Twitter className="size-4" />
                 </a>
-                <a
-                  href={siteConfig.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="inline-flex size-10 items-center justify-center rounded-xl border border-border/80 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                >
-                  <Github className="size-4" />
-                </a>
+                {whatsappUrl ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="inline-flex size-10 items-center justify-center rounded-xl border border-border/80 bg-background/50 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                  >
+                    <MessageCircle className="size-4" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -133,10 +117,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border/60 pt-8 sm:flex-row">
           <p className="text-center text-xs text-muted-foreground sm:text-left">
-            © {year} {siteConfig.name}. Engineering discipline, humane products, enduring systems.
+            © {year} {siteConfig.name}.
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground/80">
-            Ghanaian-built · Globally deployed
+            Built in Accra, Ghana
           </p>
         </div>
       </div>

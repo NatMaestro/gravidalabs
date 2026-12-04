@@ -79,11 +79,10 @@ export default function BlogPage() {
           <div className="mx-auto max-w-4xl">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">Insights</p>
             <h1 className="font-display mt-6 text-balance text-5xl font-extrabold tracking-tight sm:text-6xl">
-              Essays from builders—not growth hackers cosplaying architects
+              Articles
             </h1>
             <p className="mt-6 text-lg text-muted-foreground md:text-xl">
-              Architecture trade diaries, classroom experiments, ERP integration honesty, pragmatic AI notebooks, cybersecurity posture for teams without seven-figure SOC contracts.
-              Read slowly; citations welcome.
+              Notes on building software.
             </p>
           </div>
         </header>
@@ -113,7 +112,7 @@ export default function BlogPage() {
               <Input
                 id="blog-search"
                 type="search"
-                placeholder="Search engineering, SAP, academy, cybersecurity…"
+                placeholder="Search articles"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="h-14 rounded-[1rem] border-border/70 bg-muted/35 pl-12 text-base backdrop-blur-sm dark:bg-muted/15"

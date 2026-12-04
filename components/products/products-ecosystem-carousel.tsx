@@ -32,7 +32,7 @@ export function ProductsEcosystemCarousel() {
                   <p className="mt-3 text-base text-primary md:text-lg">{product.tagline}</p>
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">{product.description}</p>
                   <p className="mt-8 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
-                    {siteConfig.name} product studio
+                    Built by {siteConfig.name}
                   </p>
                 </div>
                 <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-border/50 bg-muted/30 p-6 dark:bg-muted/15">

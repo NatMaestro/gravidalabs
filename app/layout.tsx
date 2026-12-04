@@ -25,7 +25,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Engineering digital products & training`,
+    default: `${siteConfig.name}: software, websites and training`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Ghana · Innovation lab · Software · Education`,
+    title: `${siteConfig.name}: software, websites and training`,
     description: siteConfig.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — Software innovation lab`,
+    title: `${siteConfig.name}: software, websites and training`,
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },

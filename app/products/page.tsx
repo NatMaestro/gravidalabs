@@ -6,12 +6,12 @@ import { Header } from '@/components/header'
 import { FadeInView } from '@/components/fade-in-view'
 import { ProductsEcosystemCarousel } from '@/components/products/products-ecosystem-carousel'
 import { Badge } from '@/components/ui/badge'
-import { ecosystemProducts, futureProductPlaceholder } from '@/lib/products-data'
+import { ecosystemProducts } from '@/lib/products-data'
 import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Products — software ecosystem engineered by GravidaLabs',
-  description: `${siteConfig.name} product portfolio: Draught, Bitedrop, FaithFlow360, Beauty Nail Tech booking, Nova Hymnal, AutriFix—each treated as its own disciplined studio.`,
+  title: 'Our products',
+  description: `${siteConfig.name} products: Draught, Bitedrop, FaithFlow360, Beauty Nail Tech booking, Nova Hymnal and AutriFix.`,
 }
 
 export default function ProductsPage() {
@@ -22,13 +22,11 @@ export default function ProductsPage() {
         <header className="relative overflow-hidden border-b border-border/60 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="pointer-events-none absolute -right-[20%] top-10 h-[420px] w-[420px] rounded-full bg-secondary/25 blur-[120px]" />
           <div className="relative mx-auto max-w-5xl">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">{siteConfig.name} ecosystem</p>
             <h1 className="font-display mt-6 max-w-4xl text-balance text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-[3.65rem]">
-              Products nurtured like disciplined mini-studios—not weekend experiments.
+              Our products
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Shared platform primitives underpin divergent UX needs: realtime sessions, multilingual interfaces, resilient payments, hymnody tooling, salon logistics, automotive maintenance workflows.
-              Each roadmap answers to humane metrics—latency budgets, churn drivers, facilitator delight—not vanity downloads alone.
+              Games, food ordering, church administration, salon booking, digital hymnals and vehicle maintenance.
             </p>
           </div>
         </header>
@@ -46,20 +44,16 @@ export default function ProductsPage() {
           <FadeInView>
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h2 id="grid-label" className="font-display text-3xl font-bold md:text-4xl">
-                Navigate by category lanes
+                All products
               </h2>
               <p className="mt-4 text-muted-foreground">
-                Hover cards on desktop emphasize craft detail; carousel above provides narrative sequencing for exec flythroughs or classroom tours.
+                Need something similar for your business? We can build it around how you work.
               </p>
-              <div className="mt-10 rounded-[1.75rem] border border-primary/35 bg-muted/35 p-6 text-sm dark:bg-muted/15">
-                <p className="font-semibold text-foreground">{futureProductPlaceholder.title}</p>
-                <p className="mt-2 text-muted-foreground">{futureProductPlaceholder.description}</p>
-              </div>
               <Link
-                href="/contact"
+                href="/contact?topic=business"
                 className="mt-8 inline-flex rounded-full border border-border px-6 py-3 text-sm font-semibold hover:border-primary/40"
               >
-                Co-build the next lane →
+                Tell us about your project
               </Link>
             </div>
           </FadeInView>

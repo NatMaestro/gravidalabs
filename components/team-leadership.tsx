@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge'
 import { leadershipTeam } from '@/lib/team-data'
 
 export function TeamLeadership() {
+  if (leadershipTeam.length === 0) return null
+
   const founders = leadershipTeam.filter((m) => m.founder)
   const principals = leadershipTeam.filter((m) => !m.founder)
 
@@ -17,12 +19,10 @@ export function TeamLeadership() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-muted-foreground">People</p>
             <h2 id="team-heading" className="font-display mt-4 text-balance text-3xl font-bold md:text-4xl lg:text-5xl">
-              Leadership · founding partners · principals
+              Meet the team
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Accra-anchored decision makers who still review diffs, teach in cohorts, and sit in retros. Faces below use branded initials until you swap in JPEG or WebP files under{' '}
-              <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm text-foreground">public/team/</code> listed in{' '}
-              <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm text-foreground">lib/team-data.ts</code>.
+              The people who will work on your project.
             </p>
           </div>
         </FadeInView>
@@ -68,12 +68,9 @@ export function TeamLeadership() {
           </div>
         </div>
 
-        <FadeInView>
-          <h3 className="mt-20 text-center font-display text-2xl font-bold md:text-3xl">Principals</h3>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground md:text-base">
-            Cross-functional anchors who shepherd delivery squads—Academy head, SAP, product partnerships, frontend discipline.
-          </p>
-        </FadeInView>
+        {principals.length > 0 ? (
+          <h3 className="mt-20 text-center font-display text-2xl font-bold md:text-3xl">Team</h3>
+        ) : null}
 
         <ul className="mx-auto mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {principals.map((member, idx) => (
@@ -111,12 +108,6 @@ export function TeamLeadership() {
           ))}
         </ul>
 
-        <FadeInView>
-          <p className="mx-auto mt-14 max-w-2xl text-center text-xs text-muted-foreground">
-            Update names, roles, and bios in{' '}
-            <code className="rounded-md bg-muted px-1 py-0.5">lib/team-data.ts</code> as your Ghana leadership bench evolves—we grow deliberately, not anonymously.
-          </p>
-        </FadeInView>
       </div>
     </section>
   )
